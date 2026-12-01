@@ -1,0 +1,145 @@
+/* Msingi Web Studio: Christmas theme. Remove the two include lines to switch it off. */
+:root {
+  --xmas-red: #e63946;
+  --xmas-green: #2ecc71;
+  --xmas-gold: #ffc233;
+  --xmas-blue: #3aa0ff;
+}
+
+/* ---------- Lights ---------- */
+.xmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #1b1b1b;
+  opacity: 0.85;
+}
+.xmas-lights li {
+  position: relative;
+  width: 12px;
+  height: 18px;
+  margin-top: 4px;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  background: var(--c);
+  box-shadow: 0 0 10px 3px var(--c);
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+.xmas-lights li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 2px 2px 0 0;
+}
+.xmas-lights li:nth-child(4n + 1) { --c: var(--xmas-red); animation-delay: 0s; }
+.xmas-lights li:nth-child(4n + 2) { --c: var(--xmas-gold); animation-delay: 0.4s; }
+.xmas-lights li:nth-child(4n + 3) { --c: var(--xmas-green); animation-delay: 0.8s; }
+.xmas-lights li:nth-child(4n + 4) { --c: var(--xmas-blue); animation-delay: 1.2s; }
+.xmas-lights li:nth-child(odd) { transform: translateY(3px); }
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.35; filter: brightness(0.7); }
+}
+
+/* ---------- Santa ---------- */
+.xmas-santa {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  width: 110px;
+  z-index: 9998;
+  animation: xmas-bob 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+.xmas-santa svg { display: block; width: 100%; height: auto; }
+.xmas-pompom { transform-origin: 60px 30px; animation: xmas-sway 2.4s ease-in-out infinite; }
+.xmas-eyes { transform-origin: 60px 62px; animation: xmas-happy 4s ease-in-out infinite; }
+
+.xmas-bubble {
+  position: absolute;
+  left: 78px;
+  bottom: 100px;
+  min-width: 128px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #1b1b1b;
+  font: 600 13px/1.25 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+.xmas-bubble::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -8px;
+  border: 8px solid transparent;
+  border-top-color: #fff;
+  border-bottom: 0;
+}
+
+.xmas-close {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+  padding: 0;
+}
+
+@keyframes xmas-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes xmas-happy {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.15); }
+}
+
+@media (max-width: 600px) {
+  .xmas-lights { height: 28px; }
+  .xmas-lights li { width: 9px; height: 14px; }
+  .xmas-santa { width: 78px; left: 8px; bottom: 8px; }
+  .xmas-bubble { left: 54px; bottom: 70px; font-size: 11px; min-width: 104px; padding: 6px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights li, .xmas-santa, .xmas-pompom, .xmas-eyes { animation: none; }
+}
+
+@media print {
+  .xmas-lights, .xmas-santa { display: none; }
+}
