@@ -33,7 +33,7 @@
   santa.setAttribute("role", "img");
   santa.setAttribute("aria-label", "A happy Santa wishing you a Merry Christmas");
   santa.innerHTML =
-    '<div class="xmas-bubble">Merry Christmas! 🎄</div>' +
+    '<div class="xmas-bubble">Merry Christmas🎄 and a great 2027 🎄</div>' +
     '<button class="xmas-close" type="button" aria-label="Hide Santa">×</button>' +
     '<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">' +
       // body
