@@ -24,6 +24,75 @@
   <meta name="twitter:title" content="Msingi Web Studio | Websites, Landing Pages and Portfolios">
   <meta name="twitter:description" content="Msingi Web Studio builds clear, fast business websites, landing pages and online portfolios for clients across Africa. Optional USDC and USDT payments.">
   <link rel="stylesheet" href="css/studio.css">
+  <style>
+    /* Scoped exclusively to the WireMe partnership section; swap hex values to match wireme.io/landing */
+    section.partner {
+      --wireme-bg: #0b131e;
+      --wireme-surface: #122032;
+      --wireme-border: rgba(45, 212, 191, 0.28);
+      --wireme-accent: #10b981;
+      --wireme-accent-hover: #059669;
+      --wireme-accent-soft: rgba(16, 185, 129, 0.14);
+      --wireme-text: #f8fafc;
+      --wireme-muted: #cbd5e1;
+      background: var(--wireme-bg);
+      color: var(--wireme-text);
+      border-top: 2px solid var(--wireme-accent);
+      border-bottom: 2px solid var(--wireme-accent);
+    }
+
+    section.partner p {
+      color: var(--wireme-muted);
+    }
+
+    section.partner .wireme-pill {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--wireme-accent-soft);
+      color: var(--wireme-accent);
+      border: 1px solid var(--wireme-border);
+    }
+
+    section.partner .card {
+      background: var(--wireme-surface);
+      color: var(--wireme-text);
+      border: 1px solid var(--wireme-border);
+    }
+
+    section.partner .card p {
+      color: var(--wireme-muted);
+    }
+
+    section.partner a:not(.btn) {
+      color: var(--wireme-accent);
+    }
+
+    section.partner .btn {
+      background: var(--wireme-accent);
+      color: #061018;
+      border-color: var(--wireme-accent);
+    }
+
+    section.partner .btn:hover {
+      background: var(--wireme-accent-hover);
+      border-color: var(--wireme-accent-hover);
+    }
+
+    section.partner .btn.ghost {
+      background: transparent;
+      color: var(--wireme-text);
+      border-color: var(--wireme-border);
+    }
+
+    section.partner .btn.ghost:hover {
+      border-color: var(--wireme-accent);
+      color: var(--wireme-accent);
+    }
+  </style>
   <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -102,6 +171,7 @@
 
     <section class="partner">
       <div class="wrap">
+        <span class="wireme-pill">Ecosystem Partnership</span>
         <h2>Official Partnership: WireMe</h2>
         <p>We have partnered with <strong><a href="https://wireme.io/r/HkAEcA" target="_blank" rel="noopener noreferrer">WireMe</a></strong> to help Kenyan businesses and freelancers connect stablecoin payments with M-PESA.</p>
         <div class="grid">
